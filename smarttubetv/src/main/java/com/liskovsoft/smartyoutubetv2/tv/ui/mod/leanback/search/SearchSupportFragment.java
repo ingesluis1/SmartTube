@@ -901,6 +901,11 @@ public class SearchSupportFragment extends Fragment {
         // NOP
     }
 
+    // MOD (Inge): staat de focus in het eigen toetsenbord (of de suggesties ernaast)?
+    public boolean isKeyboardPanelFocused() {
+        return mKeyboardPanel != null && mKeyboardPanel.hasFocus();
+    }
+
     public void focusOnSearchField() {
         // MOD (Inge): focus op het eigen toetsenbord i.p.v. het tekstveld (geen systeemtoetsenbord)
         if (mKeyboardPanel != null) {
