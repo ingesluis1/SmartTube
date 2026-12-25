@@ -226,6 +226,8 @@ public class MotherActivity extends FragmentActivity {
     protected void onPause() {
         super.onPause();
 
+        ProfilePickerGate.onAppLeft(this); // MOD (Inge)
+
         // Stop managing the screensaver so a paused activity cannot keep the display awake.
         mScreensaverManager.suspend();
     }

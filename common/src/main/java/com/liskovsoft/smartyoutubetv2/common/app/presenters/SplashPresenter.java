@@ -23,6 +23,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.GDriveBackupWorker;
 import com.liskovsoft.smartyoutubetv2.common.misc.LocalDriveBackupWorker;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
+import com.liskovsoft.smartyoutubetv2.common.misc.ProfilePickerGate;
 import com.liskovsoft.smartyoutubetv2.common.misc.StreamReminderService;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
@@ -124,7 +125,10 @@ public class SplashPresenter extends BasePresenter<SplashView> {
     }
 
     private void showAccountSelectionIfNeeded() {
-        AccountSelectionPresenter.instance(getContext()).show();
+        // MOD (Inge): alleen bij een echte nieuwe start, niet als je even uit de app bent geweest
+        if (ProfilePickerGate.isFreshStart(getContext())) {
+            AccountSelectionPresenter.instance(getContext()).show();
+        }
     }
 
     private void checkAccountPassword() {

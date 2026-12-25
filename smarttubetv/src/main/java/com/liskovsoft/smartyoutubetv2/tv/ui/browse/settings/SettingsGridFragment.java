@@ -461,7 +461,10 @@ public class SettingsGridFragment extends GridFragment implements SettingsSectio
 
     @Override
     public void update(SettingsGroup group) {
-        if (mSettingsAdapter == null) {
+        // MOD (Inge): ook bewaren als het scherm net is losgekoppeld (de sectie-update komt 100 ms later binnen),
+        // anders crasht addGrouped op getContext(). onCreate past de laatste update alsnog toe.
+        if (mSettingsAdapter == null || getContext() == null) {
+            mPendingUpdates.clear();
             mPendingUpdates.add(group);
             return;
         }
